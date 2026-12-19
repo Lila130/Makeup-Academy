@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le visage — Makeup Academy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* ===== Couleurs de départ (carnation claire) ===== */
+    :root {
+      --skin: #f8dccb;
+      --skin-shade: #efc4ae;
+      --skin-light: #fdeee4;
+      --lip-fill: #e4a5a0;
+      --lip-liner: #d98a8f;
+      --blush: #f09aae;
+      --contour: #c79a82;
+    }
+
+    /* ===== Dessin du visage ===== */
+    .skin { fill: var(--skin); }
+    .skin-sh { fill: var(--skin-shade); }
+    .lip { fill: var(--lip-fill); transition: fill 0.6s; }
+    .c-light { fill: var(--skin-light); }
+    .c-blush { fill: var(--blush); }
+    .c-contour { stroke: var(--contour); }
+    .c-contour-f { fill: var(--contour); }
+    .c-liner { stroke: var(--lip-liner); transition: stroke 0.5s; }
+
+    /* Les produits apparaissent doucement */
+    .lay { opacity: 0; transition: opacity 0.7s ease; }
+    .lay.on { opacity: 1; }
+
+    /* Les petits défauts de la peau au naturel */
+    .flaw-red { opacity: 0.5; transition: opacity 0.7s; }
+    .flaw-circle { opacity: 0.4; transition: opacity 0.7s; }
+    .flaw-spot { opacity: 0.75; transition: opacity 0.7s; }
+    .fx-fdt .flaw-red { opacity: 0; }
+    .fx-bb .flaw-red { opacity: 0.12; }
+    .fx-fdt .flaw-circle, .fx-ac .flaw-circle { opacity: 0; }
+    .fx-bb .flaw-circle { opacity: 0.1; }
+    .fx-fdt .flaw-spot, .fx-bb .flaw-spot, .fx-ac .flaw-spot { opacity: 0; }
+
+    /* Cils : naturels, puis recourbés, puis avec mascara */
+    .lash-nat { transition: opacity 0.6s; }
+    .lash-curl, .lash-mas { opacity: 0; transition: opacity 0.6s; }
+    .fx-curl .lash-nat { opacity: 0; }
+    .fx-curl .lash-curl { opacity: 1; }
+    .fx-mascara .lash-curl { opacity: 0; }
+    .fx-mascara .lash-mas { opacity: 1; }
+
+    /* Sourcils : naturels puis fixés au gel */
+    .brow-nat { opacity: 1; transition: opacity 0.6s; }
+    .fx-brow .brow-nat { opacity: 0; }
+
+    .twinkle { animation: twinkle 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.6); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* ===== Haut de page ===== */
+    .mini-list { list-style: none; max-width: 480px; margin-bottom: 26px; }
+    .mini-list li { position: relative; padding: 5px 0 5px 28px; color: var(--texte-doux); font-size: 0.95rem; }
+    .mini-list li::before { content: "✿"; position: absolute; left: 0; color: var(--rose); }
+
+    /* ===== Le studio ===== */
+    .lab {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 36px;
+      max-width: 1150px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .lab-left { position: sticky; top: 90px; }
+
+    .face-card {
+      position: relative;
+      padding: 18px;
+      background: white;
+      border: 1px solid var(--rose-poudre);
+      border-radius: var(--rond);
+      box-shadow: var(--ombre);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .face-card:hover { transform: translateY(-3px); }
+    .face-card:focus-visible { outline: 3px solid var(--rose); }
+    .face-card svg { display: block; width: 100%; height: auto; }
+
+    .hint {
+      position: absolute;
+      left: 50%; bottom: 14px;
+      transform: translateX(-50%);
+      padding: 8px 18px;
+      background: linear-gradient(135deg, var(--rose), var(--violet));
+      color: white;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(155, 114, 207, 0.35);
+      pointer-events: none;
+    }
+
+    .pop { position: absolute; left: 50%; top: 40%; font-size: 3rem; opacity: 0; pointer-events: none; }
+    .pop.go { animation: popUp 1.1s ease-out; }
+    @keyframes popUp {
+      0% { opacity: 0; transform: translate(-50%, 0) scale(0.4); }
+      25% { opacity: 1; transform: translate(-50%, -20px) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -90px) scale(1); }
+    }
+
+    .tone-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; font-size: 0.88rem; font-weight: 500; color: var(--violet-fonce); }
+    .tone {
+      width: 34px; height: 34px;
+      background: var(--c);
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--rose-poudre);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .tone:hover { transform: scale(1.12); }
+    .tone.active { box-shadow: 0 0 0 3px var(--rose); }
+
+    .lab-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+
+    .lab-progress { margin-bottom: 18px; }
+    #labFill { height: 100%; width: 0; background: linear-gradient(90deg, var(--rose), var(--violet)); border-radius: 20px; transition: width 0.6s ease; }
+
+    .opt-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+    .opt {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px;
+      background: var(--rose-clair);
+      border: 2px solid transparent;
+      border-radius: 30px;
+      font-family: inherit; font-size: 0.86rem; font-weight: 500;
+      color: var(--violet-fonce);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .opt:hover { border-color: var(--rose); }
+    .opt.active { background: var(--violet); color: white; }
+    .opt .dot { width: 14px; height: 14px; background: var(--c); border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 50%; }
+
+    .done-banner {
+      margin-top: 16px; padding: 16px 18px;
+      background: linear-gradient(135deg, #f0e8fb, var(--rose-clair));
+      border-radius: 14px;
+      text-align: center; font-weight: 500; color: var(--violet-fonce);
+    }
+
+    /* Liste de toutes les étapes */
+    .timeline { display: flex; flex-direction: column; gap: 6px; margin-top: 22px; }
+    .tl-group { margin: 14px 0 4px; font-family: "Playfair Display", serif; font-size: 1rem; color: var(--violet-fonce); }
+    .tl-row {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      background: white;
+      border: 2px solid var(--rose-poudre);
+      border-radius: 14px;
+      font-family: inherit; font-size: 0.9rem; text-align: left;
+      color: var(--texte);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .tl-row:hover { border-color: var(--rose); }
+    .tl-row .num {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--rose-clair); color: var(--rose-fonce);
+      border-radius: 50%;
+      font-size: 0.8rem; font-weight: 600;
+    }
+    .tl-row.done .num { background: #cfeedd; color: #2e8b57; }
+    .tl-row.current { background: var(--rose-clair); border-color: var(--rose); }
+    .tl-row.next { border-style: dashed; }
+
+    @media (max-width: 900px) {
+      .lab { grid-template-columns: 1fr; }
+      .lab-left { position: static; max-width: 400px; width: 100%; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Makeup <span>Academy</span> <i>✿</i></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+    <nav id="menu">
+      <a href="index.html#etapes">Étapes</a>
+      <a href="index.html#trousse">Ma trousse</a>
+      <a href="index.html#peau">Ma peau</a>
+      <a href="visage.html" class="current">Visage</a>
+      <a href="index.html#looks">Looks</a>
+      <a href="index.html#quiz">Quiz</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ÉTAPE 1 : LE VISAGE AU NATUREL ===== -->
+    <section class="page-hero">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+
+      <div class="hero-text">
+        <p class="script">Étape 1 🌿</p>
+        <h1>Le visage<br><em>au naturel</em></h1>
+        <p class="hero-sub">Avant de se maquiller, on prépare tout. Voici le point de départ :</p>
+        <ul class="mini-list">
+          <li>Les cheveux sont attachés en <strong>chignon</strong>, pour qu'aucune mèche ne tombe sur le visage.</li>
+          <li>Le <strong>bandeau</strong> dégage le front et protège les cheveux des produits.</li>
+          <li>La peau est <strong>propre, sèche et sans maquillage</strong>.</li>
+        </ul>
+        <div class="hero-buttons">
+          <a href="#studio" class="btn">Commencer l'étape 2 💄</a>
+          <a href="#parties" class="btn btn-light">Les parties du visage</a>
+        </div>
+      </div>
+
+      <div class="hero-face" aria-label="Visage au naturel avec chignon et bandeau">
+        <svg viewBox="0 0 400 520" id="heroSvg" role="img" aria-label="Visage au naturel"></svg>
+        <span class="tag-float" style="top:4%; right:2%;">Chignon 🎀</span>
+        <span class="tag-float" style="top:22%; left:-3%; animation-delay:.8s;">Bandeau</span>
+        <span class="tag-float" style="top:52%; right:-4%; animation-delay:1.4s;">Peau propre</span>
+        <span class="tag-float" style="top:70%; left:-1%; animation-delay:2s;">Sans maquillage</span>
+      </div>
+    </section>
+
+    <!-- ===== PARTIES DU VISAGE ===== -->
+    <section class="section" id="parties">
+      <div class="section-title reveal">
+        <p class="script">Les zones à connaître</p>
+        <h2>Les parties du visage</h2>
+        <p>Chaque zone a un rôle. Clique sur « Voir » pour la découvrir dans le studio.</p>
+      </div>
+
+      <div class="parts-grid">
+        <article class="part-card reveal">
+          <div class="emoji">🪮</div>
+          <h3>Les sourcils</h3>
+          <p>Ils encadrent ton regard et donnent de l'expression à tout le visage.</p>
+          <div class="tags"><span class="tag">Brosse</span><span class="tag">Gel</span></div>
+          <button class="link-btn" data-step="brow">Voir →</button>
+        </article>
+
+        <article class="part-card reveal">
+          <div class="emoji">👁️</div>
+          <h3>Les yeux</h3>
+          <p>Ils attirent le regard en premier. Des cils recourbés et du mascara les rendent plus grands.</p>
+          <div class="tags"><span class="tag">Recourbe-cils</span><span class="tag">Mascara</span></div>
+          <button class="link-btn" data-step="mascara">Voir →</button>
+        </article>
+
+        <article class="part-card reveal">
+          <div class="emoji">🫧</div>
+          <h3>Le teint</h3>
+          <p>C'est la peau du visage. On l'hydrate, on la protège puis on l'uniformise.</p>
+          <div class="tags"><span class="tag">Skincare</span><span class="tag">Fond de teint</span><span class="tag">Anti-cernes</span></div>
+          <button class="link-btn" data-step="teint">Voir →</button>
+        </article>
+
+        <article class="part-card reveal">
+          <div class="emoji">🌸</div>
+          <h3>Les joues</h3>
+          <p>Elles donnent bonne mine et sculptent le visage en douceur.</p>
+          <div class="tags"><span class="tag">Contouring</span><span class="tag">Blush</span><span class="tag">Highlighter</span></div>
+          <button class="link-btn" data-step="blush">Voir →</button>
+        </article>
+
+        <article class="part-card reveal">
+          <div class="emoji">💋</div>
+          <h3>Les lèvres</h3>
+          <p>Le dernier détail qui termine le look : naturel, brillant ou intense.</p>
+          <div class="tags"><span class="tag">Crayon</span><span class="tag">Gloss</span><span class="tag">Rouge</span></div>
+          <button class="link-btn" data-step="finish">Voir →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== ÉTAPE 2 : LE STUDIO ===== -->
+    <section class="section alt" id="studio">
+      <div class="section-title reveal">
+        <p class="script">Étape 2</p>
+        <h2>Maquille le visage, produit par produit</h2>
+        <p>Chaque fois que tu cliques sur le visage, un nouveau produit s'ajoute. Suis l'ordre, comme dans la vraie vie !</p>
+      </div>
+
+      <div class="lab reveal">
+
+        <!-- Côté gauche : le visage -->
+        <div class="lab-left">
+          <div class="face-card" id="faceCard" tabindex="0" role="button" aria-label="Ajouter le produit suivant">
+            <svg viewBox="0 0 400 520" id="studioSvg" role="img" aria-label="Visage à maquiller"></svg>
+            <div class="hint" id="hint"></div>
+            <div class="pop" id="pop"></div>
+          </div>
+
+          <div class="tone-row">
+            <span>Ma carnation :</span>
+            <button class="tone active" data-tone="claire" style="--c:#f8dccb" aria-label="Carnation claire" title="Claire"></button>
+            <button class="tone" data-tone="medium" style="--c:#efc7a3" aria-label="Carnation medium" title="Medium"></button>
+            <button class="tone" data-tone="doree" style="--c:#d9a67e" aria-label="Carnation dorée" title="Dorée / mate"></button>
+            <button class="tone" data-tone="foncee" style="--c:#a86f4c" aria-label="Carnation foncée" title="Foncée"></button>
+          </div>
+
+          <div class="lab-buttons">
+            <button class="btn btn-small" id="nextBtn">Ajouter →</button>
+            <button class="btn btn-light btn-small" id="undoBtn">↩ Retirer</button>
+            <button class="btn btn-light btn-small" id="resetBtn">Recommencer ↺</button>
+          </div>
+        </div>
+
+        <!-- Côté droit : explications -->
+        <div class="lab-right">
+          <div class="lab-progress">
+            <div class="progress-label"><span>Mon maquillage</span><span id="labText">0 / 12</span></div>
+            <div class="progress-bar"><div id="labFill"></div></div>
+          </div>
+
+          <article class="step-card" id="detail"></article>
+
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BAS DE PAGE ===== -->
+    <section class="section">
+      <div class="section-title reveal">
+        <p class="script">Et maintenant ?</p>
+        <h2>Teste tes connaissances</h2>
+        <p>Retourne sur la page principale pour faire le quiz et suivre les 8 étapes.</p>
+        <br>
+        <a href="index.html#quiz" class="btn">Aller au quiz ✨</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="logo">Makeup <span>Academy</span> <i>✿</i></div>
+    <p>Apprends, essaie, brille ✨</p>
+    <p class="small">Fait avec 💖 — Makeup Academy © <span id="year"></span></p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+  <!-- ===== JAVASCRIPT DE LA PAGE 2 ===== -->
+  <script>
+  /* =====================================================
+     LE DESSIN DU VISAGE (style croquis + aquarelle)
+     ===================================================== */
+
+  // Formes principales
+  const FACE = "M200 84 C250 84 282 124 282 186 C282 236 274 280 254 316 C240 342 220 356 200 358 C180 356 160 342 146 316 C126 280 118 236 118 186 C118 124 150 84 200 84 Z";
+  const EYE = "M152 215 C158 204 176 202 185 215 C177 222.5 160 223.5 152 215 Z";
+  const BROW = "M187 192 C180 185 169 180 161 181 C151 182 144 187 138 195 C145 191.5 153 189 161 189 C171 189 180 192 187 197 Z";
+  const UPLIP = "M168 307 C176 301 188 296.5 195.5 298 C198 299.5 202 299.5 204.5 298 C212 296.5 224 301 232 307 C224 308.5 212 309 200 309 C188 309 176 308.5 168 307 Z";
+  const LOLIP = "M168 307 C176 308.5 188 309 200 309 C212 309 224 308.5 232 307 C227 319 214 324 200 324 C186 324 173 319 168 307 Z";
+  const HAIR = "M117 214 C103 150 128 66 200 60 C272 66 297 150 283 214 C285 180 270 124 200 108 C130 124 115 180 117 214 Z";
+  const BAND = "M122 186 C124 146 156 110 200 110 C244 110 276 146 278 186";
+
+  // Dessine un côté, puis le même côté en miroir (le visage est symétrique)
+  function pair(s) {
+    return s + '<g transform="translate(400 0) scale(-1 1)">' + s + '</g>';
+  }
+
+  // Dégradés, flous et formes de découpe
+  const DEFS = `
+    <defs>
+      <filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+      <filter id="b3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <filter id="b5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+      <filter id="b8" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+      <radialGradient id="irisG" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#d9a66f"/>
+        <stop offset="0.55" stop-color="#9a6238"/>
+        <stop offset="1" stop-color="#4a2c1c"/>
+      </radialGradient>
+      <radialGradient id="vig" cx="50%" cy="46%" r="62%">
+        <stop offset="0.55" stop-color="#000" stop-opacity="0"/>
+        <stop offset="1" stop-color="#000" stop-opacity="0.1"/>
+      </radialGradient>
+      <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4a2c22"/>
+        <stop offset="0.6" stop-color="#6b4636"/>
+        <stop offset="1" stop-color="#7d5642"/>
+      </linearGradient>
+      <clipPath id="eyeClip"><path d="${EYE}"/></clipPath>
+    </defs>`;
+
+  function buildFace() {
+    return `
+    <!-- ===== chignon (derrière la tête) ===== -->
+    <circle cx="200" cy="46" r="30" fill="url(#hairG)" stroke="#3b2219" stroke-opacity="0.5"/>
+    <path d="M178 42 C188 28 214 28 224 42" fill="none" stroke="#a8795f" stroke-width="1.2" stroke-opacity="0.55" stroke-linecap="round"/>
+    <path d="M176 52 C190 62 212 62 226 50" fill="none" stroke="#2f1c16" stroke-width="1.2" stroke-opacity="0.4" stroke-linecap="round"/>
+    <path d="M186 34 C196 40 208 40 216 34" fill="none" stroke="#2f1c16" stroke-width="1" stroke-opacity="0.35" stroke-linecap="round"/>
+
+    <!-- ===== cou, poitrine et peignoir ===== -->
+    <path class="skin-sh" d="M165 330 C166 372 160 420 146 452 L254 452 C240 420 234 372 235 330 Z"/>
+    <path class="skin-sh" d="M146 450 L200 512 L254 450 Z"/>
+    ${pair('<path d="M165 332 C166 372 160 420 146 452" fill="none" stroke="#4a4045" stroke-width="1.2" stroke-opacity="0.75" stroke-linecap="round"/><path d="M178 436 C168 438 158 442 150 448" fill="none" stroke="#4a4045" stroke-width="1" stroke-opacity="0.3" stroke-linecap="round"/>')}
+    <ellipse cx="200" cy="362" rx="36" ry="9" fill="#000" opacity="0.14" filter="url(#b5)"/>
+    <path d="M30 520 C34 488 90 458 146 450 L200 512 L254 450 C310 458 366 488 370 520 Z" fill="#fff" stroke="#d6cbcf" stroke-width="1.4"/>
+    <path d="M150 456 L200 506 L250 456" fill="none" stroke="#efe6e9" stroke-width="5"/>
+
+    <!-- ===== oreilles ===== -->
+    ${pair('<path class="skin-sh" d="M121 196 C108 190 104 218 108 236 C111 250 118 262 126 262 L126 204 Z" stroke="#4a4045" stroke-width="1.1" stroke-opacity="0.7"/><path d="M118 206 C111 211 110 227 114 241" fill="none" stroke="#4a4045" stroke-width="1" stroke-opacity="0.5" stroke-linecap="round"/>')}
+
+    <!-- ===== peau du visage ===== -->
+    <path class="skin" d="${FACE}"/>
+    <path d="${FACE}" fill="url(#vig)"/>
+
+    <!-- ===== produits de base (sous le dessin) ===== -->
+    <!-- crème hydratante -->
+    <g class="lay" data-l="hydra">
+      <g fill="#fff" filter="url(#b5)">
+        <ellipse cx="200" cy="146" rx="36" ry="9" opacity="0.4"/>
+        <ellipse cx="200" cy="236" rx="4" ry="18" opacity="0.4"/>
+        <ellipse cx="200" cy="338" rx="14" ry="5" opacity="0.35"/>
+        ${pair('<ellipse cx="146" cy="244" rx="18" ry="8" opacity="0.35"/>')}
+      </g>
+      <g fill="#fff">
+        <circle class="twinkle" cx="186" cy="150" r="2.2"/>
+        <circle class="twinkle" style="animation-delay:.5s" cx="216" cy="156" r="1.8"/>
+        ${pair('<circle class="twinkle" style="animation-delay:1s" cx="140" cy="252" r="2"/>')}
+      </g>
+    </g>
+    <!-- primer -->
+    <g class="lay" data-l="primer">
+      <path d="${FACE}" fill="#efe4fa" opacity="0.22"/>
+      <g fill="#fff">
+        <circle class="twinkle" cx="200" cy="232" r="2"/>
+        <circle class="twinkle" style="animation-delay:.7s" cx="214" cy="140" r="2"/>
+      </g>
+    </g>
+    <!-- crème solaire -->
+    <g class="lay" data-l="spf">
+      <path d="${FACE}" fill="#ffeec2" opacity="0.14"/>
+      <ellipse cx="200" cy="250" rx="7" ry="14" fill="#fff" opacity="0.18" filter="url(#b3)"/>
+    </g>
+    <!-- fond de teint -->
+    <g class="lay" data-l="teint" data-v="fdt">
+      <path class="c-light" d="${FACE}" opacity="0.5"/>
+    </g>
+    <!-- BB crème -->
+    <g class="lay" data-l="teint" data-v="bb">
+      <path class="c-light" d="${FACE}" opacity="0.3"/>
+      <g fill="#fff" filter="url(#b5)">
+        <ellipse cx="200" cy="146" rx="34" ry="8" opacity="0.3"/>
+        ${pair('<ellipse cx="146" cy="246" rx="16" ry="7" opacity="0.3"/>')}
+      </g>
+    </g>
+
+    <!-- petits défauts de la peau au naturel -->
+    <g class="flaw-red">
+      <g filter="url(#b5)" fill="#d9606d">
+        ${pair('<ellipse cx="150" cy="262" rx="24" ry="16"/>')}
+        <ellipse cx="200" cy="272" rx="14" ry="8"/>
+        <ellipse cx="200" cy="344" rx="12" ry="6"/>
+      </g>
+    </g>
+    <g class="flaw-circle">
+      <g filter="url(#b3)" fill="#8f6a8a">
+        ${pair('<ellipse cx="168" cy="230" rx="17" ry="4.8"/>')}
+      </g>
+    </g>
+    <g class="flaw-spot" fill="#c85a62">
+      <circle cx="140" cy="254" r="2.2"/>
+      <circle cx="252" cy="288" r="2"/>
+      <circle cx="216" cy="148" r="2.2"/>
+    </g>
+
+    <!-- anti-cernes seul -->
+    <g class="lay" data-l="teint" data-v="ac">
+      ${pair('<ellipse class="c-light" cx="168" cy="230" rx="18" ry="6.2" opacity="0.9" filter="url(#b2)"/>')}
+    </g>
+
+    <!-- ===== LE DESSIN (traits fins) ===== -->
+
+    <!-- ombre naturelle de la paupière -->
+    ${pair('<path class="skin-sh" d="M150 212 C158 198 178 196 188 210 C176 204 160 205 150 212 Z" opacity="0.3" filter="url(#b2)"/>')}
+
+    <!-- nez -->
+    <g fill="none" stroke="#5a4a50" stroke-linecap="round">
+      ${pair('<path d="M190 202 C190 226 188 246 184 258" stroke-width="1" opacity="0.35"/><path d="M184 258 C177 262 175 268 179 272 C183 275.5 190 274.5 193 271" stroke-width="1.3" opacity="0.8"/><path d="M186 271.5 C188 273.5 191 273.5 193 271.5" stroke-width="1.6" opacity="0.85"/><path d="M196 278 C197 286 197 292 196 296" stroke-width="0.9" opacity="0.3"/>')}
+      <path d="M194 269 C197 273 203 273 206 269" stroke-width="1.2" opacity="0.7"/>
+      <path d="M190 338 C196 340.5 204 340.5 210 338" stroke-width="1" opacity="0.25"/>
+    </g>
+
+    <!-- sourcils au naturel (clairs et un peu vides) -->
+    <g class="brow-nat">
+      ${pair(`<path d="${BROW}" fill="#7a5a4a" opacity="0.4"/><g fill="none" stroke="#6a4a3a" stroke-width="0.8" stroke-linecap="round" opacity="0.5"><path d="M186 195 C181 190 175 185 169 182.5"/><path d="M168 190.5 C162 188 156 187 149 188.5"/><path d="M152 189.5 C148 189 144 191 140.5 194"/></g>`)}
+    </g>
+
+    <!-- yeux -->
+    ${pair(`
+      <g clip-path="url(#eyeClip)">
+        <path d="${EYE}" fill="#fdfbfb"/>
+        <circle cx="169" cy="213" r="8.6" fill="url(#irisG)"/>
+        <circle cx="169" cy="213" r="8.6" fill="none" stroke="#3a2218" stroke-width="1.2" opacity="0.7"/>
+        <circle cx="169" cy="213" r="3.8" fill="#1d1315"/>
+        <circle cx="165.5" cy="209.5" r="2" fill="#fff" opacity="0.95"/>
+        <circle cx="172.5" cy="216.5" r="1" fill="#fff" opacity="0.6"/>
+        <ellipse cx="169" cy="205" rx="11" ry="5" fill="#000" opacity="0.18"/>
+      </g>
+      <g fill="none" stroke-linecap="round">
+        <path d="M152 215 C158 204 176 202 185 215" stroke="#2d2428" stroke-width="1.8"/>
+        <path d="M152 215 C156 208 162 205 168 204" stroke="#2d2428" stroke-width="2.4"/>
+        <path d="M154 217 C162 223 176 223 184 217" stroke="#8a7a7e" stroke-width="0.9" opacity="0.7"/>
+        <path d="M150 209 C158 196 178 194 188 208" stroke="#7a6a6e" stroke-width="1" opacity="0.6"/>
+        <path d="M156 227 C164 232 176 232 183 227" stroke="#7a6a6e" stroke-width="0.8" opacity="0.25"/>
+      </g>
+      <circle cx="184.5" cy="215" r="1.8" fill="#e8a4a0" opacity="0.7"/>
+    `)}
+
+    <!-- cils naturels -->
+    <g class="lash-nat" fill="none" stroke="#6a5258" stroke-width="1" stroke-linecap="round">
+      ${pair('<path d="M155 210 L151 205 M160 206.5 L157 201 M166 204.7 L164 199 M172 204.2 L171 198.5 M178 205.5 L178 200 M183 209.5 L184 204"/>')}
+    </g>
+    <!-- cils recourbés -->
+    <g class="lash-curl" fill="none" stroke="#4a3a40" stroke-width="1.3" stroke-linecap="round">
+      ${pair('<path d="M155 210 C150 206 147 201 147 196 M160 206.5 C156 201 154 196 154 191 M166 204.7 C163 199 162 193 163 188 M172 204.2 C171 198 171 192 173 187 M178 205.5 C178 200 180 195 183 191 M183 209.5 C185 205 188 201 192 199"/>')}
+    </g>
+    <!-- cils avec mascara -->
+    <g class="lash-mas" fill="none" stroke="#1f1619" stroke-linecap="round">
+      ${pair('<path d="M152 215 C158 204 176 202 185 215" stroke-width="2.4"/><path stroke-width="1.9" d="M152.5 214 C146 211 142 206 141 201 M155 210.5 C149 205 146 199 146 193 M158 207.5 C153 201 151 194 151 188 M161.5 205.5 C157.5 198 156.5 191 157.5 185 M165 204.6 C162 197 162 190 164 184 M169 204.1 C167.5 196.5 168.5 189.5 171 184 M173 204.2 C173 197 175 191 178 186.5 M177 205 C178 199 181 194 185 190.5 M180.5 206.8 C183 202 187 198 191 196 M183.5 209.5 C187 206 191 203.5 195 202.5"/><path stroke-width="1.1" opacity="0.8" d="M158 220 L156 225 M165 222 L164 227 M172 222.5 L172 227.5 M179 221.5 L180 226"/>')}
+    </g>
+
+    <!-- lèvres -->
+    <path class="lip" d="${UPLIP}" stroke="#7a4a52" stroke-width="0.9" stroke-opacity="0.6"/>
+    <path class="lip" d="${LOLIP}" stroke="#7a4a52" stroke-width="0.9" stroke-opacity="0.6"/>
+    <path d="${UPLIP}" fill="#000" opacity="0.06"/>
+    <ellipse cx="200" cy="315" rx="12" ry="2.6" fill="#fff" opacity="0.25" filter="url(#b2)"/>
+    <path d="M168 307 C176 308.5 188 309 200 309 C212 309 224 308.5 232 307" fill="none" stroke="#5a2f38" stroke-width="1.4" stroke-opacity="0.75" stroke-linecap="round"/>
+
+    <!-- ===== PRODUITS DU DESSUS ===== -->
+
+    <!-- contouring -->
+    <g class="lay" data-l="contour">
+      ${pair('<g class="c-contour" fill="none" stroke-linecap="round" filter="url(#b5)"><path d="M126 236 C138 258 150 278 166 296" stroke-width="12" opacity="0.5"/><path d="M136 300 C148 330 170 350 196 357" stroke-width="9" opacity="0.28"/><path d="M190 204 C189 228 187 248 183 260" stroke-width="3" opacity="0.3"/></g><ellipse class="c-contour-f" cx="127" cy="150" rx="8" ry="26" opacity="0.28" filter="url(#b5)"/>')}
+      <ellipse class="c-contour-f" cx="200" cy="357" rx="22" ry="4" opacity="0.22" filter="url(#b3)"/>
+    </g>
+
+    <!-- blush -->
+    <g class="lay" data-l="blush">
+      ${pair('<ellipse class="c-blush" cx="148" cy="262" rx="28" ry="20" opacity="0.6" transform="rotate(-15 148 262)" filter="url(#b8)"/><ellipse class="c-blush" cx="138" cy="248" rx="16" ry="9" opacity="0.3" filter="url(#b5)"/>')}
+    </g>
+
+    <!-- highlighter -->
+    <g class="lay" data-l="hl">
+      <g fill="#fff">
+        ${pair('<ellipse cx="140" cy="240" rx="14" ry="4.5" opacity="0.85" transform="rotate(-28 140 240)" filter="url(#b2)"/><circle cx="184.5" cy="216" r="2.6" opacity="0.9" filter="url(#b2)"/><ellipse cx="166" cy="194" rx="11" ry="2" opacity="0.4" filter="url(#b2)"/>')}
+        <ellipse cx="200" cy="294" rx="7" ry="2" opacity="0.7" filter="url(#b2)"/>
+        <ellipse cx="200" cy="344" rx="9" ry="3" opacity="0.5" filter="url(#b2)"/>
+        <ellipse cx="200" cy="150" rx="12" ry="4" opacity="0.35" filter="url(#b3)"/>
+      </g>
+      <path d="M200 214 L200 258" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.55" filter="url(#b3)"/>
+      <g fill="#fff">
+        ${pair('<circle class="twinkle" cx="134" cy="246" r="2.2"/>')}
+        <circle class="twinkle" style="animation-delay:.9s" cx="200" cy="246" r="1.8"/>
+      </g>
+    </g>
+
+    <!-- sourcils fixés au gel -->
+    <g class="lay" data-l="brow">
+      ${pair(`<path d="${BROW}" fill="#4a3126" opacity="0.95"/><g fill="none" stroke="#2a1a14" stroke-width="0.9" stroke-linecap="round" opacity="0.5"><path d="M186 195 C181 190 175 185 169 182.5"/><path d="M183 196 C177 191 170 187 163 185"/><path d="M176 192 C170 188 164 185.5 158 185"/><path d="M168 190.5 C162 188 156 187 149 188.5"/><path d="M160 190 C154 188.5 148 189.5 142 192.5"/><path d="M152 189.5 C148 189 144 191 140.5 194"/></g><path d="M184 192 C176 185 168 182 160 183" fill="none" stroke="#fff" stroke-width="1" opacity="0.25" stroke-linecap="round"/>`)}
+    </g>
+
+    <!-- crayon à lèvres -->
+    <g class="lay" data-l="liner">
+      <path class="c-liner" fill="none" stroke-width="2.2" stroke-linejoin="round" d="M165 307 C175 299 187 294.5 195.5 296.5 C198 298 202 298 204.5 296.5 C213 294.5 225 299 235 307 C229 321 214 326 200 326 C186 326 171 321 165 307 Z"/>
+    </g>
+
+    <!-- gloss ou rouge à lèvres (reflets) -->
+    <g class="lay" data-l="finish" data-v="gloss">
+      <ellipse cx="200" cy="316" rx="13" ry="3" fill="#fff" opacity="0.75"/>
+      <path d="M180 314 C186 311 192 311 196 312.5" fill="none" stroke="#fff" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/>
+      ${pair('<path d="M180 303 C184 300.5 190 299.5 194 300" fill="none" stroke="#fff" stroke-width="1.6" opacity="0.6" stroke-linecap="round"/>')}
+    </g>
+    <g class="lay" data-l="finish" data-v="nude lie">
+      <ellipse cx="200" cy="316" rx="8" ry="1.8" fill="#fff" opacity="0.28"/>
+    </g>
+
+    <!-- contour fin du visage -->
+    <path d="${FACE}" fill="none" stroke="#4a4045" stroke-width="1.2" stroke-opacity="0.75"/>
+
+    <!-- ===== CHEVEUX ET BANDEAU (par-dessus) ===== -->
+    <path d="${HAIR}" fill="url(#hairG)" stroke="#3b2219" stroke-width="1" stroke-opacity="0.5"/>
+    ${pair('<g fill="none" stroke-linecap="round"><path d="M126 180 C128 140 160 90 196 70" stroke="#2f1c16" stroke-width="1" stroke-opacity="0.35"/><path d="M134 176 C138 140 168 98 198 78" stroke="#a8795f" stroke-width="1" stroke-opacity="0.4"/><path d="M120 160 C122 120 156 76 194 64" stroke="#2f1c16" stroke-width="1" stroke-opacity="0.3"/><path d="M142 170 C150 136 176 104 200 92" stroke="#a8795f" stroke-width="1" stroke-opacity="0.35"/></g>')}
+    <ellipse cx="200" cy="66" rx="21" ry="5" fill="#f5c6d6" stroke="#e9a6bf" stroke-width="1.4"/>
+
+    <path d="${BAND}" fill="none" stroke="#e9a9c0" stroke-width="21" stroke-linecap="round"/>
+    <path d="${BAND}" fill="none" stroke="#f6c9d9" stroke-width="17" stroke-linecap="round"/>
+    <path d="${BAND}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="0.1 12" stroke-linecap="round" opacity="0.9"/>
+
+    <!-- boucles d'oreilles -->
+    ${pair('<circle cx="121" cy="259" r="3.3" fill="#fff" stroke="#e5d6f6" stroke-width="1"/>')}
+    `;
+  }
+
+  /* =====================================================
+     COULEURS SELON LA CARNATION
+     ===================================================== */
+
+  const tones = {
+    claire: {
+      skin: "#f8dccb", shade: "#efc4ae", lip: "#e4a5a0", nude: "#d49a94", blush: "#f09aae", contour: "#c79a82",
+      advice: "Sur une carnation claire, les roses naturels et les framboises sont très flatteurs.",
+      liners: [
+        { label: "Rosé naturel", color: "#d98a8f" },
+        { label: "Nude rosé", color: "#c9908a" },
+        { label: "Framboise", color: "#c0456f" }
+      ]
+    },
+    medium: {
+      skin: "#efc7a3", shade: "#e2ad88", lip: "#d98f88", nude: "#c58078", blush: "#e8808f", contour: "#b07d5c",
+      advice: "Sur une carnation medium, les roses pêche et les nudes brun doux se marient très bien.",
+      liners: [
+        { label: "Rose pêche", color: "#d77f7a" },
+        { label: "Nude brun doux", color: "#b6756a" },
+        { label: "Rose profond", color: "#b83e63" }
+      ]
+    },
+    doree: {
+      skin: "#d9a67e", shade: "#c58c63", lip: "#c47a72", nude: "#a8665d", blush: "#d9667a", contour: "#8f5d3e",
+      advice: "Sur une carnation dorée ou mate, les bruns caramel et les terracotta réchauffent le teint.",
+      liners: [
+        { label: "Brun caramel", color: "#a7655a" },
+        { label: "Terracotta rosé", color: "#c0605a" },
+        { label: "Bordeaux doux", color: "#8e2f4f" }
+      ]
+    },
+    foncee: {
+      skin: "#a86f4c", shade: "#8f5a3a", lip: "#9a5650", nude: "#7f4640", blush: "#c4526a", contour: "#5f3a26",
+      advice: "Sur une carnation foncée, les bruns chocolat, les prunes et les bordeaux sont magnifiques.",
+      liners: [
+        { label: "Brun chocolat", color: "#7a4038" },
+        { label: "Prune rosé", color: "#9a3f5a" },
+        { label: "Bordeaux", color: "#6f1f38" }
+      ]
+    }
+  };
+
+  /* =====================================================
+     LES PRODUITS, DANS L'ORDRE (tu peux modifier les textes)
+     ===================================================== */
+
+  const steps = [
+    {
+      id: "hydra", group: "Étape 2 · Skincare", icon: "🧴", title: "Crème hydratante",
+      intro: "C'est la base de tout. Une peau bien hydratée rend le maquillage plus lisse et plus lumineux.",
+      tools: ["Crème hydratante adaptée à ta peau"],
+      how: [
+        "Prends une noisette de crème (la taille d'un petit pois).",
+        "Dépose-la sur le front, les joues, le nez et le menton.",
+        "Étale du centre vers l'extérieur avec des petits mouvements vers le haut.",
+        "Laisse pénétrer 2 minutes avant l'étape suivante."
+      ],
+      tip: "Peau grasse : une crème en gel. Peau sèche : une crème plus riche.",
+      oops: "En mettre trop : la peau brille et le fond de teint glisse."
+    },
+    {
+      id: "primer", group: "Étape 2 · Skincare", icon: "🫧", title: "Primer",
+      intro: "Le primer lisse la peau et aide le maquillage à tenir plus longtemps.",
+      tools: ["Primer (lissant, matifiant ou hydratant)"],
+      how: [
+        "Prends une quantité de la taille d'un petit pois.",
+        "Pose-le surtout sur la zone T (front, nez, menton) et là où les pores se voient.",
+        "Étale en tapotant avec les doigts.",
+        "Attends 1 minute : la peau doit être douce, pas collante."
+      ],
+      tip: "Primer matifiant pour peau grasse, primer lumineux pour peau sèche.",
+      oops: "Frotter fort : ça fait des petites peaux. On tapote."
+    },
+    {
+      id: "spf", group: "Étape 2 · Skincare", icon: "☀️", title: "Crème solaire",
+      intro: "La protection solaire est l'étape la plus importante pour ta peau, même quand il n'y a pas de soleil.",
+      tools: ["Crème solaire visage SPF 30 ou 50"],
+      how: [
+        "Prends environ deux doigts de crème solaire.",
+        "Applique sur tout le visage, le cou et les oreilles.",
+        "N'oublie pas les contours : racines des cheveux et bord des paupières.",
+        "Attends 2 minutes avant le fond de teint pour éviter les petites peluches."
+      ],
+      tip: "Choisis une crème solaire « visage » : elle est plus légère et ne brille pas.",
+      oops: "La sauter parce qu'il y a des nuages : les UV passent quand même."
+    },
+    {
+      id: "teint", group: "Étape 3 · Le teint", icon: "🪞", title: "Fond de teint, BB crème ou anti-cernes",
+      intro: "Là, tu choisis selon ton envie : couverture complète, légère, ou juste quelques retouches.",
+      choiceTitle: "Choisis ton option :",
+      choices: [
+        {
+          id: "fdt", label: "Fond de teint",
+          tools: ["Fond de teint", "Beauty blender humide ou pinceau"],
+          how: [
+            "Dépose 5 petits points : front, joues, nez et menton.",
+            "Étale avec un beauty blender humide en tapotant, ou avec un pinceau en petits cercles.",
+            "Fonds bien les bords : racines des cheveux, mâchoire et cou.",
+            "Ajoute une 2e couche fine seulement là où tu en as besoin."
+          ],
+          tip: "Teste la teinte sur la mâchoire, à la lumière du jour. Elle doit disparaître sur ta peau.",
+          oops: "Trop de produit d'un coup : effet masque. Mieux vaut plusieurs couches très fines."
+        },
+        {
+          id: "bb", label: "BB crème",
+          tools: ["BB crème", "Doigts ou éponge humide"],
+          how: [
+            "Prends une noisette de BB crème sur le dos de la main.",
+            "Dépose-la en petits points sur le visage.",
+            "Étale du centre vers l'extérieur avec les doigts ou une éponge humide.",
+            "Tapote pour bien fondre les bords."
+          ],
+          tip: "La BB crème est légère : parfaite pour un effet « bonne mine » au quotidien.",
+          oops: "Oublier le cou : on voit une différence de couleur avec le visage."
+        },
+        {
+          id: "ac", label: "Juste de l'anti-cernes",
+          tools: ["Anti-cernes", "Beauty blender humide ou petit pinceau"],
+          how: [
+            "Pose 3 petits points sous chaque œil et sur les petites imperfections.",
+            "Étale en tapotant avec un beauty blender humide ou un petit pinceau.",
+            "Fonds bien les bords pour qu'on ne voie aucune ligne.",
+            "Pas de frottement : on tapote doucement."
+          ],
+          tip: "Choisis un anti-cernes un ton plus clair que ta peau : il illumine le regard.",
+          oops: "Frotter : ça enlève le produit et ça marque la peau."
+        }
+      ]
+    },
+    {
+      id: "curl", group: "Étape 4 · Yeux et sourcils", icon: "👁️", title: "Recourbe-cils",
+      intro: "Des cils recourbés ouvrent le regard, avant même le mascara.",
+      tools: ["Recourbe-cils"],
+      how: [
+        "Place le recourbe-cils à la racine des cils, sans pincer la peau.",
+        "Serre doucement pendant 5 secondes.",
+        "Remonte au milieu des cils et serre encore 5 secondes.",
+        "Fais pareil vers la pointe, en serrant 3 secondes."
+      ],
+      tip: "Fais-le toujours avant le mascara, jamais après.",
+      oops: "Recourber des cils avec du mascara sec : ils peuvent coller et se casser."
+    },
+    {
+      id: "mascara", group: "Étape 4 · Yeux et sourcils", icon: "🖤", title: "Mascara",
+      intro: "Il allonge et épaissit les cils pour un regard plus intense.",
+      tools: ["Mascara", "Goupillon à cils (optionnel)"],
+      how: [
+        "Essuie l'excès sur le bord du tube.",
+        "Pose la brosse à la racine des cils et fais un petit zigzag en remontant.",
+        "Passe sur les cils du haut, puis un peu sur ceux du bas avec le bout de la brosse.",
+        "Attends 10 secondes, puis repasse une 2e couche si tu veux plus de volume.",
+        "Si des cils collent, sépare-les avec un goupillon propre."
+      ],
+      tip: "Ne pompe pas la brosse dans le tube : ça fait entrer de l'air et le mascara sèche vite.",
+      oops: "Mettre le mascara avant d'avoir recourbé les cils."
+    },
+    {
+      id: "brow", group: "Étape 4 · Yeux et sourcils", icon: "🪮", title: "Sourcils fixés au gel",
+      intro: "Des sourcils bien coiffés encadrent le visage et donnent un look net et propre.",
+      tools: ["Goupillon", "Gel sourcils (transparent ou teinté)", "Crayon ou poudre à sourcils (optionnel)"],
+      how: [
+        "Brosse les poils vers le haut avec le goupillon.",
+        "Si besoin, comble les petits vides avec de petits traits dans le sens des poils.",
+        "Passe le gel de la racine vers l'extérieur du sourcil.",
+        "Termine en les coiffant en diagonale et attends 10 secondes."
+      ],
+      tip: "Pas de gel ? Un peu de baume à lèvres transparent sur un goupillon propre coiffe aussi les poils.",
+      oops: "Trop de gel : les sourcils deviennent durs et collés."
+    },
+    {
+      id: "contour", group: "Étape 5 · Sculpter et illuminer", icon: "🍂", title: "Contouring",
+      intro: "Le contouring crée de petites ombres qui sculptent le visage en douceur.",
+      tools: ["Bronzer mat ou contour crème", "Pinceau biseauté ou éponge"],
+      how: [
+        "Aspire un peu tes joues pour trouver le creux sous la pommette.",
+        "Pose le produit dans ce creux, de l'oreille vers le milieu de la joue.",
+        "Ajoute un peu sur les tempes et sous la mâchoire.",
+        "Fonds bien : on ne doit voir aucune ligne."
+      ],
+      tip: "Choisis un contour 1 ou 2 tons plus foncé que ta peau, sans reflets orange.",
+      oops: "Poser le contour trop bas ou trop foncé : l'effet est sale."
+    },
+    {
+      id: "blush", group: "Étape 5 · Sculpter et illuminer", icon: "🌸", title: "Blush",
+      intro: "Le blush donne bonne mine et un effet joues rosées naturelles.",
+      tools: ["Blush crème ou poudre", "Pinceau rond ou doigts"],
+      how: [
+        "Souris : les pommes de tes joues ressortent, c'est là que va le blush.",
+        "Tapote le blush sur les pommes des joues.",
+        "Fonds vers les tempes, en remontant légèrement en diagonale.",
+        "Tapote par-dessus avec un pinceau propre pour adoucir."
+      ],
+      tip: "Si tes produits sont en crème, mets-les avant la poudre.",
+      oops: "Poser le blush trop bas ou trop près du nez : le visage paraît tombant."
+    },
+    {
+      id: "hl", group: "Étape 5 · Sculpter et illuminer", icon: "✨", title: "Highlighter",
+      intro: "Il attrape la lumière et donne un effet peau lumineuse.",
+      tools: ["Highlighter crème ou poudre", "Petit pinceau ou doigt"],
+      how: [
+        "Prends très peu de produit.",
+        "Tapote sur le haut des pommettes, là où la lumière arrive.",
+        "Ajoute une touche sur l'arc de Cupidon et un peu sur l'arête du nez.",
+        "Pose une pointe dans le coin interne de l'œil pour ouvrir le regard."
+      ],
+      tip: "Peau grasse ? Reste sur le haut des pommettes seulement.",
+      oops: "En mettre partout : le visage devient brillant et pailleté."
+    },
+    {
+      id: "liner", group: "Étape 6 · Les lèvres", icon: "✏️", title: "Crayon à lèvres",
+      intro: "Le crayon dessine les lèvres et fait tenir la couleur. Choisis-le selon ce que tu aimes et ta carnation.",
+      choiceTitle: "Choisis ton crayon à lèvres :",
+      tools: ["Baume à lèvres", "Crayon à lèvres"],
+      how: [
+        "Hydrate tes lèvres avec un baume 2 minutes avant, puis essuie l'excès.",
+        "Dessine l'arc de Cupidon en forme de petit « M ».",
+        "Trace les coins de la bouche vers le centre, puis la ligne du bas.",
+        "Remplis un peu l'intérieur des lèvres pour que la couleur tienne mieux."
+      ],
+      tip: "Prends un crayon proche de la couleur de ton rouge ou gloss, ou un ton plus foncé que tes lèvres pour un effet naturel.",
+      oops: "Un contour très foncé avec un gloss très clair : l'effet est années 90 (parfois voulu 😉)."
+    },
+    {
+      id: "finish", group: "Étape 6 · Les lèvres", icon: "💋", title: "Gloss ou rouge à lèvres",
+      intro: "La touche finale : brillante, nude ou assortie à ton crayon pour un contour bien lié.",
+      choiceTitle: "Choisis ta finition :",
+      choices: [
+        {
+          id: "gloss", label: "Gloss",
+          tools: ["Gloss transparent ou légèrement teinté"],
+          how: [
+            "Pose une touche au centre de la lèvre du bas.",
+            "Appuie tes lèvres l'une contre l'autre pour répartir le produit.",
+            "Pour plus de volume, ajoute un petit point au centre de la lèvre du haut."
+          ],
+          tip: "Le gloss par-dessus le crayon donne des lèvres naturelles, brillantes et bien dessinées.",
+          oops: "Trop de gloss : ça coule et ça colle les cheveux !"
+        },
+        {
+          id: "nude", label: "Rouge à lèvres nude",
+          tools: ["Rouge à lèvres nude", "Mouchoir", "Coton-tige"],
+          how: [
+            "Pose le rouge à lèvres du centre vers les coins.",
+            "Appuie tes lèvres sur un mouchoir pour enlever l'excès.",
+            "Repasse une fine couche pour plus de tenue.",
+            "Nettoie les bords avec un coton-tige si ça dépasse."
+          ],
+          tip: "Un nude un peu plus clair ou plus foncé que ton crayon donne un effet naturel très chic.",
+          oops: "Un nude trop clair par rapport à ta peau : ça fait un effet « pâle »."
+        },
+        {
+          id: "lie", label: "Rouge assorti au crayon",
+          tools: ["Rouge à lèvres de la même famille que le crayon", "Mouchoir"],
+          how: [
+            "Choisis un rouge à lèvres de la même famille que ton crayon (même couleur, ou un peu plus clair).",
+            "Remplis toute la bouche du centre vers les coins.",
+            "Le crayon et le rouge se fondent : le contour reste net.",
+            "Appuie sur un mouchoir puis repasse une fine couche pour la tenue."
+          ],
+          tip: "Tu peux ajouter un peu de gloss par-dessus, au centre des lèvres.",
+          oops: "Choisir un crayon et un rouge de couleurs très différentes : on voit une ligne."
+        }
+      ]
+    }
+  ];
+
+  /* =====================================================
+     OUTILS
+     ===================================================== */
+
+  const idx = {};
+  steps.forEach((s, i) => { idx[s.id] = i; });
+
+  function hex2rgb(h) { h = h.replace("#", ""); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); }
+  function mix(a, b, t) {
+    const A = hex2rgb(a), B = hex2rgb(b);
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, "0")).join("");
+  }
+
+  const state = { count: 0, tone: "claire", choice: { teint: 0, liner: 0, finish: 0 } };
+
+  const studioSvg = document.getElementById("studioSvg");
+  const heroSvg = document.getElementById("heroSvg");
+  const faceCard = document.getElementById("faceCard");
+  const detail = document.getElementById("detail");
+  const timeline = document.getElementById("timeline");
+  const hint = document.getElementById("hint");
+  const pop = document.getElementById("pop");
+  const nextBtn = document.getElementById("nextBtn");
+  const undoBtn = document.getElementById("undoBtn");
+
+  // On dessine le visage : une fois en haut de page (au naturel), une fois dans le studio
+  const faceMarkup = buildFace();
+  studioSvg.innerHTML = DEFS + faceMarkup;
+  heroSvg.innerHTML = faceMarkup;
+
+  function getChoices(s) {
+    if (s.id === "liner") return tones[state.tone].liners;
+    return s.choices || null;
+  }
+  function applied(id) { return idx[id] < state.count; }
+  function currentVariant(id) {
+    const ch = getChoices(steps[idx[id]]);
+    return ch && ch[state.choice[id]] ? ch[state.choice[id]].id : null;
+  }
+
+  /* =====================================================
+     LE VISAGE
+     ===================================================== */
+
+  function applyVisuals() {
+    const t = tones[state.tone];
+    const st = studioSvg.style;
+    st.setProperty("--skin", t.skin);
+    st.setProperty("--skin-shade", t.shade);
+    st.setProperty("--skin-light", mix(t.skin, "#ffffff", 0.3));
+    st.setProperty("--blush", t.blush);
+    st.setProperty("--contour", t.contour);
+
+    const liner = t.liners[state.choice.liner].color;
+    st.setProperty("--lip-liner", liner);
+
+    let lip = t.lip;
+    if (applied("finish")) {
+      const f = currentVariant("finish");
+      if (f === "gloss") lip = mix(t.lip, liner, 0.25);
+      else if (f === "nude") lip = t.nude;
+      else lip = mix(liner, "#ffffff", 0.06);
+    }
+    st.setProperty("--lip-fill", lip);
+
+    // Afficher les produits déjà posés
+    studioSvg.querySelectorAll("[data-l]").forEach(g => {
+      const id = g.dataset.l;
+      const v = g.dataset.v;
+      let on = applied(id);
+      if (on && v) on = v.split(" ").includes(currentVariant(id));
+      g.classList.toggle("on", on);
+    });
+
+    ["curl", "mascara", "brow"].forEach(id => studioSvg.classList.toggle("fx-" + id, applied(id)));
+    const tv = applied("teint") ? currentVariant("teint") : null;
+    ["fdt", "bb", "ac"].forEach(v => studioSvg.classList.toggle("fx-" + v, tv === v));
+  }
+
+  /* =====================================================
+     LE TEXTE À DROITE
+     ===================================================== */
+
+  function startHtml() {
+    return `
+      <div class="panel-inner">
+        <div class="step-head">
+          <div class="step-icon">🌿</div>
+          <div>
+            <h3>Étape 1 · Le visage au naturel</h3>
+            <span class="panel-sub">Le point de départ</span>
+          </div>
+        </div>
+        <p class="step-intro">Voilà ton visage avant le maquillage : cheveux en chignon, bandeau sur le front, peau propre et sans produit.</p>
+
+        <h4>Ce qu'il te faut</h4>
+        <div class="tags">
+          <span class="tag">Élastique ou pince</span><span class="tag">Bandeau</span>
+          <span class="tag">Nettoyant doux</span><span class="tag">Serviette propre</span>
+        </div>
+
+        <h4>Comment faire</h4>
+        <ol class="how">
+          <li>Attache tes cheveux en chignon pour qu'aucune mèche ne tombe sur ton visage.</li>
+          <li>Mets ton bandeau à la racine des cheveux : il dégage le front et protège tes cheveux des produits.</li>
+          <li>Lave ton visage avec un nettoyant doux et de l'eau tiède.</li>
+          <li>Sèche-le en tapotant avec une serviette propre.</li>
+        </ol>
+
+        <div class="note tip">💡 <strong>Regarde ta peau au naturel :</strong> petites rougeurs, cernes, petites imperfections. C'est normal ! Le maquillage sert à sublimer, pas à cacher.</div>
+        <div class="note oops">👆 <strong>À toi :</strong> clique sur le visage pour passer à l'Étape 2, le skincare.</div>
+      </div>`;
+  }
+
+  function renderDetail() {
+    if (state.count === 0) { detail.innerHTML = startHtml(); return; }
+
+    const s = steps[state.count - 1];
+    const choices = getChoices(s);
+    const v = choices ? choices[state.choice[s.id]] : null;
+    const tools = (v && v.tools) || s.tools;
+    const how = (v && v.how) || s.how;
+    const tip = (v && v.tip) || s.tip;
+    const oops = (v && v.oops) || s.oops;
+
+    let choiceHtml = "";
+    if (choices) {
+      choiceHtml = `
+        <h4>${s.choiceTitle}</h4>
+        <div class="opt-row">
+          ${choices.map((c, i) => `
+            <button class="opt ${i === state.choice[s.id] ? "active" : ""}" data-step="${s.id}" data-i="${i}">
+              ${c.color ? `<span class="dot" style="--c:${c.color}"></span>` : ""}${c.label}
+            </button>`).join("")}
+        </div>`;
+    }
+
+    const advice = s.id === "liner" ? `<div class="note tip">🎨 <strong>Conseil carnation :</strong> ${tones[state.tone].advice}</div>` : "";
+    const done = state.count === steps.length
+      ? `<div class="done-banner">🎉 Bravo ! Ton maquillage est terminé.<br>Change ta carnation ou tes choix de lèvres pour essayer un autre look, ou clique sur « Recommencer ».</div>`
+      : "";
+
+    detail.innerHTML = `
+      <div class="panel-inner">
+        <div class="step-head">
+          <div class="step-icon">${s.icon}</div>
+          <div>
+            <h3>${s.title}</h3>
+            <span class="panel-sub">${s.group}</span>
+          </div>
+        </div>
+        <span class="step-time">Produit ${state.count} sur ${steps.length}</span>
+        <p class="step-intro">${s.intro}</p>
+
+        ${choiceHtml}
+
+        <h4>Ce qu'il te faut</h4>
+        <div class="tags">${tools.map(x => `<span class="tag">${x}</span>`).join("")}</div>
+
+        <h4>Comment faire</h4>
+        <ol class="how">${how.map(h => `<li>${h}</li>`).join("")}</ol>
+
+        <div class="note tip">💡 <strong>Astuce :</strong> ${tip}</div>
+        ${advice}
+        <div class="note oops">⚠️ <strong>À éviter :</strong> ${oops}</div>
+        ${done}
+      </div>`;
+  }
+
+  function renderTimeline() {
+    let html = `
+      <button class="tl-row ${state.count === 0 ? "current" : "done"}" data-n="0">
+        <span class="num">🌿</span><span>Étape 1 · Le visage au naturel</span>
+      </button>`;
+    let lastGroup = "";
+    steps.forEach((s, i) => {
+      if (s.group !== lastGroup) { html += `<div class="tl-group">${s.group}</div>`; lastGroup = s.group; }
+      let cls = "";
+      if (i < state.count) cls = i === state.count - 1 ? "done current" : "done";
+      else if (i === state.count) cls = "next";
+      html += `
+        <button class="tl-row ${cls}" data-n="${i + 1}">
+          <span class="num">${i < state.count ? "✓" : i + 1}</span><span>${s.icon} ${s.title}</span>
+        </button>`;
+    });
+    timeline.innerHTML = html;
+  }
+
+  function renderControls() {
+    const total = steps.length;
+    document.getElementById("labFill").style.width = (state.count / total * 100) + "%";
+    document.getElementById("labText").textContent = state.count + " / " + total;
+
+    if (state.count >= total) {
+      hint.textContent = "🎉 Maquillage terminé !";
+      nextBtn.textContent = "Terminé 🎉";
+      nextBtn.disabled = true;
+    } else {
+      const next = steps[state.count];
+      hint.textContent = state.count === 0 ? "👆 Clique sur le visage pour commencer" : "👆 Clique : " + next.title;
+      nextBtn.textContent = "Ajouter : " + next.title + " →";
+      nextBtn.disabled = false;
+    }
+    undoBtn.disabled = state.count === 0;
+  }
+
+  function showPop(icon) {
+    pop.textContent = icon;
+    pop.classList.remove("go");
+    void pop.offsetWidth;
+    pop.classList.add("go");
+  }
+
+  function refresh() {
+    applyVisuals();
+    renderDetail();
+    renderTimeline();
+    renderControls();
+  }
+
+  function setCount(n) {
+    const prev = state.count;
+    state.count = Math.max(0, Math.min(steps.length, n));
+    refresh();
+    if (state.count > prev) showPop(steps[state.count - 1].icon);
+  }
+
+  /* =====================================================
+     CLICS
+     ===================================================== */
+
+  // Clic sur le visage = ajouter le produit suivant
+  faceCard.addEventListener("click", () => { if (state.count < steps.length) setCount(state.count + 1); });
+  faceCard.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (state.count < steps.length) setCount(state.count + 1);
+    }
+  });
+
+  nextBtn.addEventListener("click", () => { if (state.count < steps.length) setCount(state.count + 1); });
+  undoBtn.addEventListener("click", () => setCount(state.count - 1));
+  document.getElementById("resetBtn").addEventListener("click", () => setCount(0));
+
+  // Liste des étapes : cliquer pour aller à une étape
+  timeline.addEventListener("click", e => {
+    const row = e.target.closest(".tl-row");
+    if (row) setCount(Number(row.dataset.n));
+  });
+
+  // Choix (fond de teint / BB / anti-cernes, crayon, finition)
+  detail.addEventListener("click", e => {
+    const o = e.target.closest(".opt");
+    if (!o) return;
+    state.choice[o.dataset.step] = Number(o.dataset.i);
+    refresh();
+  });
+
+  // Carnation
+  document.querySelectorAll(".tone").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.tone = btn.dataset.tone;
+      state.choice.liner = 0;
+      document.querySelectorAll(".tone").forEach(b => b.classList.toggle("active", b === btn));
+      refresh();
+    });
+  });
+
+  // Cartes « Parties du visage »
+  document.querySelectorAll(".link-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setCount(idx[btn.dataset.step] + 1);
+      document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  refresh();
+
+  /* ---------- MENU MOBILE ---------- */
+
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  burger.addEventListener("click", () => menu.classList.toggle("open"));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+  /* ---------- ANIMATIONS À L'APPARITION ---------- */
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  /* ---------- BOUTON RETOUR EN HAUT + ANNÉE ---------- */
+
+  const toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 600));
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

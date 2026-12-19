@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makeup Academy — Apprends à te maquiller pas à pas</title>
+  <meta name="description" content="Makeup Academy : apprends à te maquiller étape par étape, même si tu es débutante.">
+
+  <!-- Polices (Google Fonts) -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Makeup Academy — Apprends à te maquiller pas à pas</title>
+  <meta name="description" content="Makeup Academy : apprends à te maquiller étape par étape, même si tu es débutante.">
+
+  <!-- Polices (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== MENU ===== -->
+  <header class="site-header">
+    <a href="index.html" class="logo">Makeup <span>Academy</span> <i>✿</i></a>
+    <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+    <nav id="menu">
+      <a href="#etapes">Étapes</a>
+      <a href="#trousse">Ma trousse</a>
+      <a href="#peau">Ma peau</a>
+      <a href="visage.html">Visage</a>
+      <a href="#looks">Looks</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section class="hero" id="accueil">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="hero-text">
+        <p class="script">Bienvenue, beauty lover ✨</p>
+        <h1>Apprends à te maquiller,<br><em>pas à pas</em></h1>
+        <p class="hero-sub">Des étapes simples, des astuces de pro et zéro stress. Même si tu n'as jamais touché un pinceau de ta vie, tu vas y arriver !</p>
+        <div class="hero-buttons">
+          <a href="#etapes" class="btn">Commencer le cours 💄</a>
+          <a href="visage.html" class="btn btn-light">Explorer le visage 🌸</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="mirror">
+          <span class="float f1">💄</span>
+          <span class="float f2">🌸</span>
+          <span class="float f3">✨</span>
+          <span class="float f4">👁️</span>
+          <span class="float f5">💅</span>
+          <div class="mirror-text">Makeup<br>Academy</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHIFFRES ===== -->
+    <section class="stats reveal">
+      <div><strong>8</strong><span>étapes simples</span></div>
+      <div><strong>3</strong><span>looks complets</span></div>
+      <div><strong>10 min</strong><span>pour un look naturel</span></div>
+      <div><strong>100%</strong><span>débutante friendly</span></div>
+    </section>
+
+    <!-- ===== ÉTAPES ===== -->
+    <section class="section" id="etapes">
+      <div class="section-title reveal">
+        <p class="script">Le cours</p>
+        <h2>Le maquillage en 8 étapes</h2>
+        <p>Clique sur une étape, lis les conseils, puis coche-la quand tu as fini. Ta progression est sauvegardée !</p>
+      </div>
+
+      <div class="progress-wrap reveal">
+        <div class="progress-label"><span>Ma progression</span><span id="progressText">0 / 8</span></div>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+
+      <div class="stepper reveal">
+        <div class="step-list" id="stepList"></div>
+        <article class="step-card" id="stepCard"></article>
+      </div>
+    </section>
+
+    <!-- ===== TROUSSE ===== -->
+    <section class="section alt" id="trousse">
+      <div class="section-title reveal">
+        <p class="script">Les indispensables</p>
+        <h2>Ma trousse de débutante</h2>
+        <p>Pas besoin de tout acheter ! Clique sur une carte pour découvrir à quoi elle sert.</p>
+      </div>
+      <div class="kit-grid" id="kitGrid"></div>
+    </section>
+
+    <!-- ===== PEAU ===== -->
+    <section class="section" id="peau">
+      <div class="section-title reveal">
+        <p class="script">Mon type de peau</p>
+        <h2>Quelle est ta peau ?</h2>
+        <p>Choisis ton type de peau pour recevoir des conseils adaptés.</p>
+      </div>
+      <div class="skin-buttons reveal" id="skinButtons"></div>
+      <div class="skin-result reveal" id="skinResult"></div>
+    </section>
+
+    <!-- ===== LOOKS ===== -->
+    <section class="section alt" id="looks">
+      <div class="section-title reveal">
+        <p class="script">Passe à la pratique</p>
+        <h2>3 looks à reproduire</h2>
+        <p>Choisis ton occasion et suis le guide.</p>
+      </div>
+      <div class="look-tabs reveal" id="lookTabs"></div>
+      <div class="look-card reveal" id="lookCard"></div>
+    </section>
+
+    <!-- ===== QUIZ ===== -->
+    <section class="section" id="quiz">
+      <div class="section-title reveal">
+        <p class="script">Teste-toi</p>
+        <h2>Le quiz beauté</h2>
+        <p>5 questions pour voir ce que tu as retenu.</p>
+      </div>
+      <div class="quiz-box reveal" id="quizBox"></div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section alt" id="faq">
+      <div class="section-title reveal">
+        <p class="script">Tu te poses des questions ?</p>
+        <h2>Questions fréquentes</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Je n'ai jamais fait de maquillage, par quoi commencer ?</summary>
+          <p>Commence par un look très simple : crème hydratante, un peu de correcteur sous les yeux, du mascara et un baume à lèvres teinté. Ensuite, ajoute une étape à la fois.</p>
+        </details>
+        <details>
+          <summary>Comment choisir la bonne teinte de fond de teint ?</summary>
+          <p>Teste-la sur la mâchoire (pas sur la main) à la lumière du jour. La bonne teinte « disparaît » sur ta peau et ne laisse pas de ligne.</p>
+        </details>
+        <details>
+          <summary>Pinceaux ou éponge, que choisir ?</summary>
+          <p>L'éponge humide donne un effet peau naturelle et se prend très facilement en main. Les pinceaux sont parfaits pour les yeux et la poudre. Les doigts marchent aussi très bien pour le blush crème !</p>
+        </details>
+        <details>
+          <summary>Combien de temps garder mes produits ?</summary>
+          <p>Regarde le petit pot ouvert sur l'emballage : par exemple « 12M » veut dire 12 mois après ouverture. Le mascara se change tous les 3 mois environ.</p>
+        </details>
+        <details>
+          <summary>Comment bien me démaquiller ?</summary>
+          <p>Utilise un démaquillant doux (huile, lait ou eau micellaire), puis nettoie ton visage avec un gel ou une mousse. Ne dors jamais avec ton maquillage, ta peau te dira merci 🌙</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="logo">Makeup <span>Academy</span> <i>✿</i></div>
+    <p>Apprends, essaie, brille ✨</p>
+    <p class="small">Fait avec 💖 — Makeup Academy © <span id="year"></span></p>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Retour en haut">↑</button>
+
+  <!-- ===== JAVASCRIPT DE LA PAGE 1 ===== -->
+  <script>
+  /* ---------- DONNÉES (tu peux modifier les textes ici) ---------- */
+
+  const steps = [
+    {
+      icon: "🧴",
+      title: "Préparer la peau",
+      time: "3 minutes",
+      intro: "Un beau maquillage commence toujours par une peau bien préparée. C'est comme la toile blanche d'un peintre.",
+      tools: ["Nettoyant doux", "Crème hydratante", "Protection solaire (SPF)", "Base / primer (optionnel)"],
+      how: [
+        "Nettoie ton visage avec de l'eau tiède et un nettoyant doux, puis sèche en tapotant.",
+        "Applique ta crème hydratante et laisse-la pénétrer 2 minutes.",
+        "Ajoute ta crème solaire : c'est l'étape la plus importante pour ta peau.",
+        "Si tu veux, pose un peu de primer sur le front, le nez et le menton pour que le maquillage tienne plus longtemps."
+      ],
+      tip: "Masse ton visage avec tes doigts de bas en haut pour réveiller ta peau et avoir bonne mine.",
+      oops: "Maquiller une peau sèche ou sale : le fond de teint accroche mal et fait des plaques."
+    },
+    {
+      icon: "🫧",
+      title: "Le fond de teint",
+      time: "3 minutes",
+      intro: "Il uniformise ton teint. Le secret : en mettre très peu, puis en rajouter si besoin.",
+      tools: ["Fond de teint ou BB crème", "Éponge humide ou pinceau"],
+      how: [
+        "Dépose 5 petits points de produit : front, joues, nez et menton.",
+        "Étale avec une éponge humide en tapotant (sans frotter !).",
+        "Fonds bien les bords près des cheveux, de la mâchoire et du cou.",
+        "Si tu veux plus de couvrance, repasse une deuxième fine couche seulement sur les zones à cacher."
+      ],
+      tip: "Teste ta teinte sur la mâchoire, à la lumière du jour. Elle doit disparaître sur ta peau.",
+      oops: "Trop de produit d'un coup : effet masque. Mieux vaut plusieurs couches très fines."
+    },
+    {
+      icon: "🌙",
+      title: "Correcteur et poudre",
+      time: "3 minutes",
+      intro: "Le correcteur efface les cernes et les petites imperfections. La poudre fixe le tout.",
+      tools: ["Correcteur", "Petite éponge ou pinceau", "Poudre libre ou compacte"],
+      how: [
+        "Dessine un petit triangle inversé sous chaque œil avec le correcteur.",
+        "Tapote doucement avec ton doigt ou une éponge pour le fondre.",
+        "Pose un peu de correcteur sur les boutons ou rougeurs, puis tapote.",
+        "Poudre légèrement uniquement la zone T (front, nez, menton) avec un pinceau."
+      ],
+      tip: "Choisis un correcteur un ton plus clair que ton fond de teint pour illuminer le regard.",
+      oops: "Mettre de la poudre partout : le visage devient mat et fait vieillir. Reste sur la zone T."
+    },
+    {
+      icon: "🌸",
+      title: "Blush et contouring",
+      time: "3 minutes",
+      intro: "Le blush donne bonne mine et un effet « joues rosées naturelles ». Le contouring sculpte le visage en douceur.",
+      tools: ["Blush rose ou pêche", "Bronzer (optionnel)", "Highlighter (optionnel)", "Pinceau rond"],
+      how: [
+        "Souris : les « pommes » de tes joues ressortent, c'est là que va le blush.",
+        "Tapote le blush sur les pommettes puis fonds vers les tempes, en diagonale.",
+        "Pour le bronzer, dessine un petit « 3 » sur le côté du visage, de la tempe à la mâchoire.",
+        "Termine avec une pointe de highlighter sur le haut des pommettes et l'arc de Cupidon."
+      ],
+      tip: "Commence toujours avec très peu de produit. Tu peux en remettre, mais c'est dur d'en enlever.",
+      oops: "Poser le blush trop bas ou trop près du nez : le visage paraît tombant."
+    },
+    {
+      icon: "🪮",
+      title: "Les sourcils",
+      time: "2 minutes",
+      intro: "Des sourcils bien coiffés encadrent le visage et ouvrent le regard.",
+      tools: ["Brosse à sourcils", "Crayon ou poudre sourcils", "Gel (optionnel)"],
+      how: [
+        "Brosse tes sourcils vers le haut avec la brosse.",
+        "Comble les trous avec de petits traits courts, dans le sens des poils.",
+        "Insiste un peu plus sur la queue du sourcil, garde le début (côté nez) très léger.",
+        "Fixe avec un peu de gel en brossant vers le haut."
+      ],
+      tip: "Choisis une couleur proche de tes cheveux, ou un ton plus clair si tu es débutante.",
+      oops: "Faire un trait épais et très foncé au début du sourcil : l'effet est dur et pas naturel."
+    },
+    {
+      icon: "🎨",
+      title: "L'ombre à paupières",
+      time: "4 minutes",
+      intro: "On joue avec trois couleurs : une claire, une moyenne et une foncée. Rien de compliqué !",
+      tools: ["Palette de fards (tons neutres)", "Pinceau plat", "Pinceau de fondu"],
+      how: [
+        "Passe la teinte claire sur toute la paupière mobile, jusqu'au sourcil.",
+        "Avec la teinte moyenne, dessine un « V » dans le creux de la paupière (là où ça se plie).",
+        "Ajoute la teinte foncée uniquement dans le coin externe pour donner de la profondeur.",
+        "Fonds les bords avec le pinceau de fondu en faisant de petits mouvements de va-et-vient."
+      ],
+      tip: "Le fondu, c'est la clé. Si tu vois des lignes dures, continue de fondre jusqu'à ce qu'elles disparaissent.",
+      oops: "Mettre trop de produit d'un coup. Charge peu ton pinceau et tapote-le avant de le poser."
+    },
+    {
+      icon: "👁️",
+      title: "Eye-liner et mascara",
+      time: "3 minutes",
+      intro: "Ils donnent de l'intensité au regard. Prends ton temps, ça s'apprend avec la pratique.",
+      tools: ["Eye-liner (crayon pour commencer)", "Recourbe-cils", "Mascara"],
+      how: [
+        "Pour l'eye-liner, appuie ton coude sur une table, regarde vers le bas dans un miroir posé à plat et trace un trait fin près des cils.",
+        "Pour une petite « aile », prolonge le trait vers la fin du sourcil (mets un point d'abord, puis relie).",
+        "Recourbe tes cils en pressant 5 secondes à la racine.",
+        "Pose le mascara en zigzag de la racine vers les pointes, sur le haut puis le bas des cils."
+      ],
+      tip: "Si tu trembles, fais plein de petits traits pour tracer la ligne au lieu d'un seul grand trait.",
+      oops: "Pomper le mascara dans le tube : ça fait entrer de l'air et il sèche vite. Tourne-le doucement."
+    },
+    {
+      icon: "💋",
+      title: "Les lèvres",
+      time: "2 minutes",
+      intro: "Le dernier détail qui finit le look. Un rouge à lèvres, un gloss ou un simple baume teinté.",
+      tools: ["Baume à lèvres", "Crayon à lèvres", "Rouge à lèvres ou gloss"],
+      how: [
+        "Hydrate tes lèvres avec un baume 2 minutes avant (ou fais un petit gommage doux).",
+        "Dessine le contour avec le crayon, en suivant ta forme naturelle.",
+        "Remplis toute la bouche avec le crayon pour que la couleur tienne plus longtemps.",
+        "Pose ton rouge à lèvres ou gloss. Pour plus de tenue, appuie un mouchoir et repasse une couche."
+      ],
+      tip: "Pour un effet « lèvres mordues » ultra naturel, tapote le rouge à lèvres avec ton doigt.",
+      oops: "Oublier d'hydrater : les peaux sèches font ressortir toutes les petites peaux."
+    }
+  ];
+
+  const kit = [
+    { emoji: "🫧", name: "Fond de teint", use: "Uniformise le teint. Commence avec une BB crème, plus légère et facile à étaler." },
+    { emoji: "🌙", name: "Correcteur", use: "Cache les cernes et les petits boutons. Prends-le un ton plus clair que ta peau." },
+    { emoji: "🌸", name: "Blush", use: "Donne bonne mine. Une crème rose ou pêche se fond très facilement." },
+    { emoji: "🎨", name: "Palette de fards", use: "Prends une palette avec des tons neutres (beige, rose, marron). Facile à assortir." },
+    { emoji: "👁️", name: "Mascara", use: "Allonge et densifie les cils. Un mascara noir ou marron fait déjà un énorme effet." },
+    { emoji: "🪮", name: "Crayon sourcils", use: "Comble les trous et dessine la forme. Choisis une teinte proche de tes cheveux." },
+    { emoji: "💋", name: "Rouge à lèvres", use: "Un baume teinté ou un rose nude, c'est parfait pour débuter." },
+    { emoji: "🖌️", name: "Pinceaux et éponge", use: "Une éponge, un pinceau à blush et un pinceau de fondu pour les yeux suffisent." }
+  ];
+
+  const skins = {
+    seche: {
+      label: "Sèche 🌵",
+      text: "Ta peau tiraille parfois et peut avoir des petites plaques.",
+      tips: [
+        "Hydrate bien matin et soir avec une crème riche.",
+        "Choisis un fond de teint fluide avec un fini lumineux ou satiné.",
+        "Évite les poudres matifiantes : si besoin, mets-en très peu.",
+        "Préfère les blushs et highlighters en crème."
+      ]
+    },
+    grasse: {
+      label: "Grasse 💧",
+      text: "Ta peau brille vite, surtout sur le front, le nez et le menton.",
+      tips: [
+        "Utilise une crème hydratante légère en gel, sans huile.",
+        "Choisis un fond de teint mat ou « oil-free ».",
+        "Pose un primer matifiant sur la zone T avant le fond de teint.",
+        "Fixe avec de la poudre et garde des papiers matifiants dans ton sac."
+      ]
+    },
+    mixte: {
+      label: "Mixte ☁️",
+      text: "Tu as une zone T qui brille et des joues plutôt normales ou sèches.",
+      tips: [
+        "Hydrate tes joues et allège sur la zone T.",
+        "Fond de teint léger avec un fini naturel.",
+        "Poudre uniquement sur le front, le nez et le menton.",
+        "Tu peux utiliser deux produits différents selon les zones."
+      ]
+    },
+    sensible: {
+      label: "Sensible 🌷",
+      text: "Ta peau rougit ou réagit facilement aux nouveaux produits.",
+      tips: [
+        "Choisis des produits sans parfum et testés dermatologiquement.",
+        "Teste toujours un nouveau produit sur l'intérieur du poignet avant.",
+        "Évite de frotter : tapote avec une éponge propre.",
+        "Lave tes pinceaux et éponges souvent pour éviter les irritations."
+      ]
+    }
+  };
+
+  const looks = {
+    naturel: {
+      label: "Naturel 🌿",
+      title: "Le look « no makeup »",
+      meta: "⏱ 5 minutes · idéal pour les cours et le quotidien",
+      steps: [
+        "Hydratante + crème solaire",
+        "BB crème en couche fine",
+        "Un peu de correcteur sous les yeux",
+        "Blush crème rose sur les pommettes",
+        "Brosse les sourcils vers le haut",
+        "Mascara marron ou noir",
+        "Baume à lèvres teinté"
+      ]
+    },
+    soiree: {
+      label: "Soirée 🌙",
+      title: "Le look soirée douce",
+      meta: "⏱ 15 minutes · pour sortir entre copines",
+      steps: [
+        "Peau préparée + primer sur la zone T",
+        "Fond de teint + correcteur, fixés à la poudre",
+        "Ombre rosée ou taupe sur toute la paupière",
+        "Un peu de teinte foncée dans le coin externe, bien fondue",
+        "Petit trait d'eye-liner avec une mini-aile",
+        "Mascara en deux couches",
+        "Blush pêche + touche de highlighter",
+        "Rouge à lèvres rose ou rouge doux"
+      ]
+    },
+    glamour: {
+      label: "Glamour ✨",
+      title: "Le look glamour",
+      meta: "⏱ 25 minutes · pour les grandes occasions",
+      steps: [
+        "Peau bien préparée, primer et fond de teint couvrant",
+        "Correcteur, poudre et un peu de contouring",
+        "Fards pailletés ou cuivrés sur la paupière mobile",
+        "Eye-liner net avec une belle aile",
+        "Faux cils ou mascara volume",
+        "Blush + highlighter bien visible",
+        "Sourcils dessinés et fixés au gel",
+        "Rouge à lèvres intense (rouge, bordeaux ou fuchsia)"
+      ]
+    }
+  };
+
+  const quiz = [
+    {
+      q: "Par quoi commence-t-on un maquillage ?",
+      options: ["Le rouge à lèvres", "La préparation de la peau", "Le mascara"],
+      answer: 1,
+      explain: "Une peau propre et hydratée permet à tous les produits de bien tenir."
+    },
+    {
+      q: "Comment appliquer le fond de teint pour un effet naturel ?",
+      options: ["En frottant fort avec les doigts", "En tapotant avec une éponge humide", "En en mettant le plus possible"],
+      answer: 1,
+      explain: "Tapoter donne un fini léger et évite les traces."
+    },
+    {
+      q: "Où place-t-on le blush ?",
+      options: ["Sur les pommettes, vers les tempes", "Sur le front uniquement", "Près du nez"],
+      answer: 0,
+      explain: "Souris et pose-le sur les pommes des joues, en le fondant vers les tempes."
+    },
+    {
+      q: "Quelle est la clé d'une belle ombre à paupières ?",
+      options: ["Beaucoup de produit", "Le fondu", "Une seule couleur très foncée"],
+      answer: 1,
+      explain: "Le fondu enlève les lignes dures et donne un résultat doux et pro."
+    },
+    {
+      q: "Quand faut-il se démaquiller ?",
+      options: ["Seulement le week-end", "Jamais", "Tous les soirs avant de dormir"],
+      answer: 2,
+      explain: "Dormir maquillée bouche les pores et abîme la peau."
+    }
+  ];
+
+  /* ---------- OUTILS ---------- */
+
+  // Lire / écrire dans la mémoire du navigateur (sans erreur si bloqué)
+  function lire(cle, defaut) {
+    try {
+      const v = localStorage.getItem(cle);
+      return v ? JSON.parse(v) : defaut;
+    } catch (e) { return defaut; }
+  }
+  function ecrire(cle, valeur) {
+    try { localStorage.setItem(cle, JSON.stringify(valeur)); } catch (e) {}
+  }
+
+  /* ---------- MENU MOBILE ---------- */
+
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  burger.addEventListener("click", () => menu.classList.toggle("open"));
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("open")));
+
+  /* ---------- ÉTAPES ---------- */
+
+  let currentStep = 0;
+  let doneSteps = lire("ma-done", []);
+
+  const stepList = document.getElementById("stepList");
+  const stepCard = document.getElementById("stepCard");
+
+  function renderStepList() {
+    stepList.innerHTML = steps.map((s, i) => `
+      <button class="step-btn ${i === currentStep ? "active" : ""} ${doneSteps.includes(i) ? "done" : ""}" data-i="${i}">
+        <span class="step-num">${doneSteps.includes(i) ? "✓" : i + 1}</span>
+        <span class="label">${s.title}</span>
+      </button>
+    `).join("");
+
+    stepList.querySelectorAll(".step-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentStep = Number(btn.dataset.i);
+        renderSteps();
+      });
+    });
+  }
+
+  function renderStepCard() {
+    const s = steps[currentStep];
+    stepCard.innerHTML = `
+      <div class="step-head">
+        <div class="step-icon">${s.icon}</div>
+        <div>
+          <h3>${currentStep + 1}. ${s.title}</h3>
+          <span class="step-time">⏱ ${s.time}</span>
+        </div>
+      </div>
+      <p class="step-intro">${s.intro}</p>
+
+      <h4>Ce qu'il te faut</h4>
+      <div class="tags">${s.tools.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+
+      <h4>Comment faire</h4>
+      <ol class="how">${s.how.map(h => `<li>${h}</li>`).join("")}</ol>
+
+      <div class="note tip">💡 <strong>Astuce :</strong> ${s.tip}</div>
+      <div class="note oops">⚠️ <strong>À éviter :</strong> ${s.oops}</div>
+
+      <div class="step-actions">
+        <label class="check">
+          <input type="checkbox" id="doneBox" ${doneSteps.includes(currentStep) ? "checked" : ""}>
+          J'ai terminé cette étape
+        </label>
+        <div class="nav-btns">
+          <button class="btn btn-light btn-small" id="prevBtn" ${currentStep === 0 ? "disabled" : ""}>← Précédent</button>
+          <button class="btn btn-small" id="nextBtn" ${currentStep === steps.length - 1 ? "disabled" : ""}>Suivant →</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("doneBox").addEventListener("change", e => {
+      if (e.target.checked) {
+        if (!doneSteps.includes(currentStep)) doneSteps.push(currentStep);
+      } else {
+        doneSteps = doneSteps.filter(n => n !== currentStep);
+      }
+      ecrire("ma-done", doneSteps);
+      renderSteps(false);
+    });
+    document.getElementById("prevBtn").addEventListener("click", () => { currentStep--; renderSteps(); });
+    document.getElementById("nextBtn").addEventListener("click", () => { currentStep++; renderSteps(); });
+  }
+
+  function renderProgress() {
+    const pct = (doneSteps.length / steps.length) * 100;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("progressText").textContent = `${doneSteps.length} / ${steps.length}` + (doneSteps.length === steps.length ? " 🎉 Bravo !" : "");
+  }
+
+  function renderSteps(refreshCard = true) {
+    renderStepList();
+    if (refreshCard) renderStepCard();
+    renderProgress();
+  }
+  renderSteps();
+
+  /* ---------- TROUSSE ---------- */
+
+  const kitGrid = document.getElementById("kitGrid");
+  kitGrid.innerHTML = kit.map(k => `
+    <div class="kit reveal" tabindex="0">
+      <div class="kit-inner">
+        <div class="kit-front"><div class="emoji">${k.emoji}</div><h3>${k.name}</h3></div>
+        <div class="kit-back"><p>${k.use}</p></div>
+      </div>
+    </div>
+  `).join("");
+
+  kitGrid.querySelectorAll(".kit").forEach(card => {
+    card.addEventListener("click", () => card.classList.toggle("flipped"));
+  });
+
+  /* ---------- PEAU ---------- */
+
+  const skinButtons = document.getElementById("skinButtons");
+  const skinResult = document.getElementById("skinResult");
+
+  function showSkin(key) {
+    const s = skins[key];
+    skinButtons.querySelectorAll(".skin-btn").forEach(b => b.classList.toggle("active", b.dataset.k === key));
+    skinResult.innerHTML = `
+      <h3>Peau ${s.label}</h3>
+      <p>${s.text}</p>
+      <ul>${s.tips.map(t => `<li>${t}</li>`).join("")}</ul>
+    `;
+  }
+
+  skinButtons.innerHTML = Object.keys(skins).map(k => `<button class="skin-btn" data-k="${k}">${skins[k].label}</button>`).join("");
+  skinButtons.querySelectorAll(".skin-btn").forEach(b => b.addEventListener("click", () => showSkin(b.dataset.k)));
+  showSkin("mixte");
+
+  /* ---------- LOOKS ---------- */
+
+  const lookTabs = document.getElementById("lookTabs");
+  const lookCard = document.getElementById("lookCard");
+
+  function showLook(key) {
+    const l = looks[key];
+    lookTabs.querySelectorAll(".skin-btn").forEach(b => b.classList.toggle("active", b.dataset.k === key));
+    lookCard.innerHTML = `
+      <h3>${l.title}</h3>
+      <p class="meta">${l.meta}</p>
+      <ol>${l.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+    `;
+  }
+
+  lookTabs.innerHTML = Object.keys(looks).map(k => `<button class="skin-btn" data-k="${k}">${looks[k].label}</button>`).join("");
+  lookTabs.querySelectorAll(".skin-btn").forEach(b => b.addEventListener("click", () => showLook(b.dataset.k)));
+  showLook("naturel");
+
+  /* ---------- QUIZ ---------- */
+
+  const quizBox = document.getElementById("quizBox");
+  let qIndex = 0;
+  let score = 0;
+
+  function showQuestion() {
+    const q = quiz[qIndex];
+    quizBox.innerHTML = `
+      <p class="quiz-count">Question ${qIndex + 1} sur ${quiz.length}</p>
+      <h3>${q.q}</h3>
+      ${q.options.map((o, i) => `<button class="option" data-i="${i}">${o}</button>`).join("")}
+      <p class="feedback" id="feedback"></p>
+      <button class="btn btn-small" id="nextQ" style="display:none">${qIndex === quiz.length - 1 ? "Voir mon score" : "Question suivante →"}</button>
+    `;
+
+    quizBox.querySelectorAll(".option").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const choice = Number(btn.dataset.i);
+        const ok = choice === q.answer;
+        if (ok) score++;
+        quizBox.querySelectorAll(".option").forEach((b, i) => {
+          b.disabled = true;
+          if (i === q.answer) b.classList.add("correct");
+        });
+        if (!ok) btn.classList.add("wrong");
+        document.getElementById("feedback").textContent = (ok ? "Bravo ! 🎉 " : "Pas tout à fait 💭 ") + q.explain;
+        document.getElementById("nextQ").style.display = "inline-block";
+      });
+    });
+
+    document.getElementById("nextQ").addEventListener("click", () => {
+      qIndex++;
+      if (qIndex < quiz.length) showQuestion(); else showScore();
+    });
+  }
+
+  function showScore() {
+    let msg = "Continue à t'entraîner, tu vas y arriver ! 💪";
+    if (score >= 4) msg = "Tu es une vraie beauty pro ! 👑";
+    else if (score >= 2) msg = "Très bien ! Relis les étapes pour progresser 🌸";
+    quizBox.innerHTML = `
+      <div class="score">
+        <p class="quiz-count">Ton résultat</p>
+        <div class="big">${score} / ${quiz.length}</div>
+        <p>${msg}</p>
+        <br>
+        <button class="btn" id="retry">Recommencer ↺</button>
+      </div>
+    `;
+    document.getElementById("retry").addEventListener("click", () => { qIndex = 0; score = 0; showQuestion(); });
+  }
+  showQuestion();
+
+  /* ---------- ANIMATIONS À L'APPARITION ---------- */
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add("visible");
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  /* ---------- BOUTON RETOUR EN HAUT + ANNÉE ---------- */
+
+  const toTop = document.getElementById("toTop");
+  window.addEventListener("scroll", () => toTop.classList.toggle("show", window.scrollY > 600));
+  toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
